@@ -1,7 +1,7 @@
 // RESOURCE: Declares the controlpointicon VGUI control tree that TF2 loads for this interface.
 "Resource/UI/ControlPointIcon.res"
 {
-	// PANEL: Stacks the enlarged multiplier above the lowered pointer; the pointer is centred on the visible square top border, clear of the centred meeple.
+	// PANEL: TF2 stretches the native capture swipe to these bounds. Keep them square for stock materials and leave room for the custom multiplier and pointer.
 	"ControlPointIcon"
 	{
 		"ControlName"	"EditablePanel"
@@ -9,7 +9,7 @@
 		"xpos"		"0"
 		"ypos"		"0"
 		"zpos"		"2"
-		"wide"		"33"
+		"wide"		"41"
 		"tall"		"41"
 		"visible"	"1"
 		"enabled"	"1"
@@ -44,21 +44,21 @@
 		"xpos"		"0"
 		"ypos"		"0"
 		"zpos"		"4"
-		"wide"		"33"
+		"wide"		"41"
 		"tall"		"41"
 		"visible"	"1"
 		"enabled"	"1"
 		"alpha"		"128"
 	}	
 
-	// PANEL: Offsets the marker pin by four screen-width units to cancel TF2's multi-capper shift.
+	// PANEL: Cancels TF2's screen-width offset when the multiplier is visible.
 	"CaptureMarkerAnchor"
 	{
 		"ControlName" "Panel"
 		"fieldName" "CaptureMarkerAnchor"
 		"xpos" "p-0.00625"
 		"ypos" "0"
-		"wide" "33"
+		"wide" "41"
 		"tall" "41"
 		"visible" "1"
 		"enabled" "0"
@@ -113,7 +113,7 @@
 		"imageAlignment" "east"
 	}
 
-	// PANEL: Draws the native presence-gated meeple and pointer using the shared offset selected earlier in this point's paint order.
+	// PANEL: Matches the point bounds so TF2's only horizontal adjustment is the multiplier offset.
 	"CapPlayerImage"
 	{
 		"ControlName"	"ImagePanel"		
@@ -121,7 +121,7 @@
 		"xpos"		"0"
 		"ypos"		"0"
 		"zpos"		"6"
-		"wide"		"33"
+		"wide"		"41"
 		"tall"		"41"
 		"visible"	"0"
 		"enabled"	"1"
@@ -142,7 +142,7 @@
 		"xpos"			"0"
 		"ypos"			"0"
 		"zpos"			"5"
-		"wide"			"33"
+		"wide"			"41"
 		"tall"			"7"
 		"autoResize"		"0"
 		"pinCorner"		"0"
@@ -193,7 +193,7 @@
 	{
 		"ControlName"	"ImagePanel"		
 		"fieldName"	"OverlayImage"
-		"xpos"		"23"
+		"xpos"		"27"
 		"ypos"		"6"
 		"zpos"		"4"
 		"wide"		"10"
@@ -235,7 +235,7 @@
 		"xpos"			"0"
 		"ypos"			"0"
 		"zpos"			"-1"
-		"wide"		"66"
+		"wide"		"82"
 		"tall"		"41"
 		"visible"		"0"
 		"enabled"		"1"

@@ -384,7 +384,7 @@
 		"enabled"		"1"
 
 
-		// TF2 uses the reduced max_size through six players; original max_expand budgets preserve larger-team sizing.
+		// Reserve enough room for a 12-unit portrait and native spacing through 12v12.
 		"max_size"	"12"
 
 		"6v6_gap"	"4"
@@ -392,11 +392,11 @@
 
 		"team1_grow_dir" "west"
 		"team1_base_x"	"c-50"
-		"team1_max_expand"	"133"
+		"team1_max_expand"	"156"
 
 		"team2_grow_dir" "east"
 		"team2_base_x"	"c52"
-		"team2_max_expand"	"133"
+		"team2_max_expand"	"156"
 
 		// PANEL TEMPLATE: Defines the reusable player-row schema that the scoreboard populates at runtime.
 		"playerpanels_kv"
@@ -435,33 +435,36 @@
 				"pinCorner"		"0"
 				"visible"		"0"
 			}
-			// Keep the class image aligned with the team background so selected players get a full-width callout.
+			// Scale the 256px source width to 12 HUD units. Stock portraits stay square
+			// and taller CompHUD key-pick textures can draw the callout below the portrait.
 			"classimage"
 			{
 				"ControlName"	"CTFClassImage"
 				"fieldName"		"classimage"
-				"xpos" "0"
+				"xpos" "cs-0.5"
 				"ypos" "0"
 				"zpos"			"9"
 				"alpha" "51"
-				"wide" "f0"
-				"tall" "o2"
+				"wide" "12"
+				"tall" "24"
 				"visible"		"1"
 				"enabled"		"1"
 				"image"			"../hud/class_scoutred"
 				"scaleImage"	"1"	
+				"scaleAmount"	"0.046875"
+				"scaleProportional"	"1"
 				"proportionaltoparent"	"1"
 			}
-			// PANEL: Draws the 20%-opaque team-coloured square below the emblem; matching dimensions preserve its square shape as team sizes change.
+			// Keep the team-colour square aligned with the portrait as the player slot widens.
 			"classimagebg"
 			{
 				"ControlName"		"Panel"
 				"fieldName"		"classimagebg"
-				"xpos"			"0"
+				"xpos"			"cs-0.5"
 				"ypos"			"0"
 				"zpos"			"2"
-				"wide" "f0"
-				"tall" "o1"
+				"wide" "12"
+				"tall" "12"
 				"visible"		"1"
 				"enabled"		"1"
 				"PaintBackgroundType"	"0"
@@ -475,7 +478,7 @@
 				"font"					"Default"																		
 				"xpos"					"0"
 				"zpos"					"5"
-				"wide"					"f0"
+				"wide"					"12"
 				"autoResize"			"0"
 				"pinCorner"				"0"
 				"visible"				"1"
@@ -499,7 +502,7 @@
 				"font"					"Default"																		
 				"xpos"					"0"
 				"zpos"					"6"
-				"wide"					"f0"
+				"wide"					"12"
 				"autoResize"			"0"
 				"pinCorner"				"0"
 				"visible"				"1"
@@ -571,7 +574,7 @@
 				"image"			"hud/checkmark"
 				"scaleImage"	"1"
 			}
-			// PANEL: Centres the live white, black-outlined respawn count in the square; font size follows the selected box preset and screen resolution.
+			// Centre the respawn count in the portrait, above the key-pick callout.
 			"respawntime"
 			{
 				"ControlName"	"CExLabel"
@@ -580,8 +583,8 @@
 				"xpos" "0"
 				"ypos" "0"
 				"zpos"			"10"
-				"wide" "f0"
-				"tall" "o1"
+				"wide" "12"
+				"tall" "12"
 				"autoResize"	"0"
 				"pinCorner"		"0"
 				"visible"		"1"
