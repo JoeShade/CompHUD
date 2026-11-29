@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[2]
 ART = ROOT / "materials/vgui/replay/thumbnails/comphud/class_portraits"
 FONT = ROOT / "resource/fonts/roboto-bold.ttf"
+PORTRAIT_WIDTH = 256  # TF2's stock match portraits use the same source width.
 CLASSES = {
     "scout": "SCOUT", "soldier": "SOLDIER", "pyro": "PYRO",
     "demoman": "DEMO", "heavy": "HEAVY", "engineer": "ENGIE",
@@ -18,7 +19,7 @@ CLASSES = {
 
 
 def inset_portrait(emblem):
-    # Match the three-quarter scale of the live emblems in comphud_portrait_uv.txt.
+    # Match the three-quarter scale of the live emblems.
     image = Image.new("RGBA", (128, 256))
     portrait = emblem.resize((96, 96), Image.Resampling.LANCZOS)
     # Stock images can have uneven padding and faint compression fringes.
@@ -52,18 +53,33 @@ def draw_callout(image, name):
 
 def write_atlas(path, source_header, frames):
     header = bytearray(source_header)
-    struct.pack_into("<H", header, 18, 256)
+    struct.pack_into("<HH", header, 16, PORTRAIT_WIDTH, PORTRAIT_WIDTH * 2)
     struct.pack_into("<H", header, 24, len(frames))
     flags = struct.unpack_from("<I", header, 20)[0]
     struct.pack_into("<I", header, 20, (flags & ~0x100) | 0x02)  # mipmaps, trilinear filtering
-    header[56] = 9
+    header[56] = (PORTRAIT_WIDTH * 2).bit_length()
     # VTF stores all frames together at each mip level, smallest level first.
     data = bytearray(header)
     for level in reversed(range(header[56])):
-        size = (max(1, 128 >> level), max(1, 256 >> level))
+        size = (max(1, PORTRAIT_WIDTH >> level), max(1, (PORTRAIT_WIDTH * 2) >> level))
+        # Keep the original art and mip chain. Only the new top level is upscaled.
+        resample = Image.Resampling.LANCZOS if level else Image.Resampling.NEAREST
         for frame in frames:
-            data.extend(frame.resize(size, Image.Resampling.LANCZOS).tobytes())
+            data.extend(frame.resize(size, resample).tobytes())
     path.write_bytes(data)
+
+
+def resize_live_portrait(path):
+    source = path.read_bytes()
+    major, minor, header_size, width, height = struct.unpack_from("<IIIHH", source, 4)
+    assert source[:4] == b"VTF\0" and (major, minor, header_size) == (7, 2, 80)
+    assert width == height and struct.unpack_from("<I", source, 52)[0] == 0
+    assert len(source) == header_size + width * height * 4
+    image = Image.frombytes("RGBA", (width, height), source[header_size:])
+    header = bytearray(source[:header_size])
+    struct.pack_into("<HH", header, 16, PORTRAIT_WIDTH, PORTRAIT_WIDTH)
+    image = image.resize((PORTRAIT_WIDTH, PORTRAIT_WIDTH), Image.Resampling.NEAREST)
+    path.write_bytes(header + image.tobytes())
 
 
 def build(class_name, label):
@@ -81,6 +97,8 @@ def build(class_name, label):
     marked = inset_portrait(emblem)
     draw_callout(marked, label)
     write_atlas(ART / f"comphud_{class_name}_pick.vtf", source[:80], (ordinary, marked))
+    for team in ("red", "blue"):
+        resize_live_portrait(ART / f"comphud_{class_name}_emblem_{team}.vtf")
 
 
 def build_placeholders(materials):

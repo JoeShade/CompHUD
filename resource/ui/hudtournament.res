@@ -67,7 +67,7 @@
 				"textAlignment"	"north-west"
 			}
 
-			// Shared roster materials draw the square class emblem in the top half of this panel.
+			// Draw the shared square class portrait in the ready-up row.
 			"classimage"
 			{
 				"ControlName"	"CTFClassImage"
@@ -76,7 +76,7 @@
 				"ypos"			"2"
 				"zpos"			"2"
 				"wide"			"22"
-				"tall"			"44"
+				"tall"			"22"
 				"visible"		"1"
 				"enabled"		"1"
 				"image"			"../hud/class_scoutred"

@@ -4,29 +4,45 @@
 	// PANEL TEMPLATE: Defines the reusable team-status row populated by the HUD match status control.
 	"TeamStatus"
 	{
-		// TF2 uses the reduced max_size through six players; original max_expand budgets preserve larger-team sizing.
+		// Reserve enough room for a 20-unit portrait and native spacing through 12v12.
 		"max_size"	"20"
-		"team1_max_expand"	"220"
-		"team2_max_expand"	"220"
+		"team1_max_expand"	"252"
+		"team2_max_expand"	"252"
 		// PANEL TEMPLATE: Defines the reusable player-row schema that the scoreboard populates at runtime.
 		"playerpanels_kv"
 		{
 			// Scale the row with its native slot width so the callout fits even on the widest rosters.
 			"tall" "o2"
+			// Scale the 256px source width to 20 HUD units in the larger preset.
+			"classimage"
+			{
+				"wide" "20"
+				"tall" "40"
+				"scaleAmount" "0.078125"
+			}
+			"classimagebg"
+			{
+				"wide" "20"
+				"tall" "20"
+			}
 			// PANEL OVERRIDE: Uses larger outlined respawn digits for the larger player-box preset.
 			"respawntime"
 			{
 				"font" "CompHUDRespawnOutlinedLarge"
+				"wide" "20"
+				"tall" "20"
 			}
 			// PANEL TEMPLATE: Use the thicker health strip on larger portraits.
 			"healthbar"
 			{
+				"wide" "20"
 				"ypos" "0"
 				"tall" "3"
 			}
 			// PANEL TEMPLATE: Overlays overheal on the bottom health strip.
 			"overhealbar"
 			{
+				"wide" "20"
 				"ypos" "0"
 				"tall" "3"
 			}
